@@ -42,6 +42,12 @@ foreach ( $templateberg_transient_prefixes as $templateberg_prefix ) {
 			'_transient_' . $templateberg_prefix . '%'
 		)
 	);
+	$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->prepare(
+			"DELETE FROM $wpdb->options WHERE option_name LIKE %s",
+			'_transient_timeout_' . $templateberg_prefix . '%'
+		)
+	);
 }
 
 $templateberg_upload_dir = wp_upload_dir();

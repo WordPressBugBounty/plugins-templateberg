@@ -13,20 +13,19 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @wordpress-plugin
  * Plugin Name:       Templateberg - Gutenberg Templates, WordPress Themes Template Kits & WordPress Templates
  * Description:       Easily Import pre-designed templates with starter content on your website and instantly build an elegant website with WordPress. Templateberg content Gutenberg Templates, Patterns and WordPress Theme Template Kits.
- * Version:           2.1.0
+ * Version:           2.1.1
  * Plugin URI:        https://www.templateberg.com/
  * Author:            templateberg
  * Author URI:        https://www.templateberg.com/
- * License:           GPL-2.0+
- * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
+ * License:           GPLv2 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       templateberg
  * Requires at least: 6.0
- * Tested up to:      7.1
  * Requires PHP:      7.4
  */
 
 /*Define Constants for this plugin*/
-const TEMPLATEBERG_VERSION     = '2.1.0';
+const TEMPLATEBERG_VERSION     = '2.1.1';
 const TEMPLATEBERG_PLUGIN_NAME = 'templateberg';
 define( 'TEMPLATEBERG_PATH', plugin_dir_path( __FILE__ ) );
 define( 'TEMPLATEBERG_URL', plugin_dir_url( __FILE__ ) );

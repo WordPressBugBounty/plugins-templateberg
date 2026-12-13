@@ -757,6 +757,11 @@ if ( ! class_exists( 'Templateberg_Connect' ) ) {
 				wp_send_json_error( $status );
 			}
 
+			if ( 'gutentor' === $slug ) {
+				/*prevent gutentor to redirect*/
+				update_option( '__gutentor_do_redirect', false );
+			}
+
 			include_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 			include_once ABSPATH . 'wp-admin/includes/plugin-install.php';
 
@@ -859,9 +864,6 @@ if ( ! class_exists( 'Templateberg_Connect' ) ) {
 			$slug   = 'gutentor';
 			$plugin = 'gutentor/gutentor.php';
 
-			/*prevent gutentor to redirect*/
-			update_option( '__gutentor_do_redirect', false );
-
 			$this->install_plugin(
 				array(
 					'slug'   => $slug,
@@ -881,9 +883,6 @@ if ( ! class_exists( 'Templateberg_Connect' ) ) {
 
 			$slug   = 'advanced-import';
 			$plugin = 'advanced-import/advanced-import.php';
-
-			/*prevent gutentor to redirect*/
-			update_option( '__gutentor_do_redirect', false );
 
 			$this->install_plugin(
 				array(

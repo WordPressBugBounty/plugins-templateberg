@@ -1,1 +1,6 @@
-<?php return array('dependencies' => array('react-jsx-runtime'), 'version' => '16a53f510552d95187a0');
+<?php return array(
+	'dependencies' => array(
+		'react-jsx-runtime'
+	),
+	'version' => '187018a42ecd0ff1c8ed'
+);

@@ -207,7 +207,7 @@
   text-decoration: none;
 }
 .tb-list__cat_btn:hover, .tb-list__cat_btn:focus {
-  background: rgb(230.625, 101.25, 12.375);
+  background: rgb(90.4411764706%, 39.7058823529%, 4.8529411765%);
   color: #fff;
 }
 .tb-list__cat_btn.is-selected {
@@ -404,8 +404,8 @@
   text-decoration: none;
 }
 .tb-list__item_actions .tb-list__item_btn:hover, .tb-list__item_actions .tb-list__item_btn:focus {
-  background: rgb(230.625, 101.25, 12.375);
-  border: 1px solid rgb(230.625, 101.25, 12.375);
+  background: rgb(90.4411764706%, 39.7058823529%, 4.8529411765%);
+  border: 1px solid rgb(90.4411764706%, 39.7058823529%, 4.8529411765%);
 }
 .tb-list__item_actions .tb-list__item_buy_btn .tb-update {
   font-size: 15px;
@@ -1281,8 +1281,8 @@
 .tb-notice-events-btn .tb-event-purchase:hover,
 .tb-notice-events-btn .tb-event-support:hover,
 .tb-notice-events-btn button:hover {
-  background: rgb(9.36, 64.48, 224.64);
-  border: 1px solid rgb(9.36, 64.48, 224.64);
+  background: rgb(3.6705882353%, 25.2862745098%, 88.0941176471%);
+  border: 1px solid rgb(3.6705882353%, 25.2862745098%, 88.0941176471%);
 }
 .tb-notice-events-btn .tb-event-sure .dashicons,
 .tb-notice-events-btn .tb-event-purchase .dashicons,

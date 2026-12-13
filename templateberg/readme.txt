@@ -4,11 +4,11 @@ Contributors: templateberg, gutentor, acmeit, codersantosh
 Donate link: https://www.templateberg.com/
 Tags: Pre-designed templates, Template Library, Gutenberg Templates, WordPress Templates, WordPress Themes Template Kits
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Templateberg offers Gutenberg templates & WordPress theme kits. Import pre-designed layouts & build beautiful sites fast.
 
@@ -95,6 +95,11 @@ Gutenberg Template Kit will work on any Theme but Theme Template Kit will work o
 
 
 == Changelog ==
+
+= 2.1.1 - 2026-12-12 =
+* Fixed: Install actions on the dashboard now only run for users allowed to install plugins, and no longer change unrelated settings when permission is missing.
+* Fixed: Leftover temporary data is now fully cleaned up when the plugin is deleted.
+* Fixed: Compatibility improvements and tested-up-to update for the latest WordPress release.
 
 = 2.1.0 - 2026-11-16 =
 * Added: Images in imported templates and blocks are downloaded into the Media Library, so imported layouts no longer load images from the template service.

@@ -72,7 +72,7 @@ if ( ! class_exists( 'Gutentor_Import_Media' ) ) {
 		 *
 		 * @var string
 		 */
-		const REPORT_TRANSIENT_PREFIX = 'gutentor_import_media_report_';
+		const REPORT_TRANSIENT_PREFIX = 'templateberg_import_media_report_';
 
 		/**
 		 * Source identity => attachment ID (or WP_Error) for the current request.
@@ -170,7 +170,7 @@ if ( ! class_exists( 'Gutentor_Import_Media' ) ) {
 			 *
 			 * @param array $report Import report.
 			 */
-			do_action( 'gutentor_import_media_report', $report );
+			do_action( 'templateberg_import_media_report', $report );
 		}
 
 		/**
@@ -195,7 +195,7 @@ if ( ! class_exists( 'Gutentor_Import_Media' ) ) {
 		 * @return string
 		 */
 		private static function request_key( $user_id, $request_id ) {
-			return 'gutentor_import_media_req_' . (int) $user_id . '_' . $request_id;
+			return 'templateberg_import_media_req_' . (int) $user_id . '_' . $request_id;
 		}
 
 		/**
@@ -245,7 +245,7 @@ if ( ! class_exists( 'Gutentor_Import_Media' ) ) {
 			}
 
 			echo '<div class="notice notice-warning is-dismissible"><p><strong>';
-			echo esc_html__( 'Some template images could not be imported.', 'gutentor' );
+			echo esc_html__( 'Some template images could not be imported.', 'templateberg' );
 			echo '</strong> ';
 			echo esc_html(
 				sprintf(
@@ -254,7 +254,7 @@ if ( ! class_exists( 'Gutentor_Import_Media' ) ) {
 						'%d image is still loaded from the template source site:',
 						'%d images are still loaded from the template source site:',
 						count( $remote ),
-						'gutentor'
+						'templateberg'
 					),
 					count( $remote )
 				)
@@ -270,7 +270,7 @@ if ( ! class_exists( 'Gutentor_Import_Media' ) ) {
 				echo '</li>';
 			}
 			echo '</ul><p>';
-			echo esc_html__( 'Upload the missing files to the Media Library and replace them in the editor.', 'gutentor' );
+			echo esc_html__( 'Upload the missing files to the Media Library and replace them in the editor.', 'templateberg' );
 			echo '</p></div>';
 		}
 
@@ -1134,7 +1134,7 @@ if ( ! class_exists( 'Gutentor_Import_Media' ) ) {
 					'posts_per_page'         => 1,
 					'fields'                 => 'ids',
 					'no_found_rows'          => true,
-					'suppress_filters'       => true,
+					'suppress_filters'       => true, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.SuppressFilters_suppress_filters -- Attachment dedupe lookup must not be altered by query filters.
 					'update_post_meta_cache' => false,
 					'update_post_term_cache' => false,
 					'meta_query'             => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
@@ -1197,7 +1197,7 @@ if ( ! class_exists( 'Gutentor_Import_Media' ) ) {
 		private static function download_attachment( $url, $alt, $title, $keys, $source_id = 0 ) {
 			$url = esc_url_raw( $url, array( 'http', 'https' ) );
 			if ( empty( $url ) || ! wp_http_validate_url( $url ) ) {
-				return self::fail( $url, __( 'Invalid image URL.', 'gutentor' ) );
+				return self::fail( $url, __( 'Invalid image URL.', 'templateberg' ) );
 			}
 
 			/*
@@ -1207,14 +1207,14 @@ if ( ! class_exists( 'Gutentor_Import_Media' ) ) {
 			 * widen the caller's privileges.
 			 */
 			if ( ! current_user_can( 'upload_files' ) ) {
-				return self::fail( $url, __( 'You are not allowed to upload media.', 'gutentor' ) );
+				return self::fail( $url, __( 'You are not allowed to upload media.', 'templateberg' ) );
 			}
 
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 			require_once ABSPATH . 'wp-admin/includes/media.php';
 			require_once ABSPATH . 'wp-admin/includes/image.php';
 
-			$max = (int) apply_filters( 'gutentor_import_media_max_bytes', 15 * MB_IN_BYTES );
+			$max = (int) apply_filters( 'templateberg_import_media_max_bytes', 15 * MB_IN_BYTES );
 
 			/*
 			 * download_url() takes no size argument, so the ceiling is applied on
@@ -1251,24 +1251,24 @@ if ( ! class_exists( 'Gutentor_Import_Media' ) ) {
 					$url,
 					sprintf(
 						/* Translators: %s: maximum allowed file size. */
-						__( 'The file is larger than the %s import limit.', 'gutentor' ),
+						__( 'The file is larger than the %s import limit.', 'templateberg' ),
 						size_format( $max )
 					)
 				);
 			}
 			if ( $size <= 0 ) {
 				wp_delete_file( $tmp );
-				return self::fail( $url, __( 'The downloaded file is empty.', 'gutentor' ) );
+				return self::fail( $url, __( 'The downloaded file is empty.', 'templateberg' ) );
 			}
 
 			$mime = wp_get_image_mime( $tmp );
 			if ( ! $mime || 0 !== strpos( $mime, 'image/' ) ) {
 				wp_delete_file( $tmp );
-				return self::fail( $url, __( 'The downloaded file is not an image.', 'gutentor' ) );
+				return self::fail( $url, __( 'The downloaded file is not an image.', 'templateberg' ) );
 			}
 			if ( ! in_array( $mime, get_allowed_mime_types(), true ) ) {
 				wp_delete_file( $tmp );
-				return self::fail( $url, __( 'This image type is not allowed in the Media Library.', 'gutentor' ) );
+				return self::fail( $url, __( 'This image type is not allowed in the Media Library.', 'templateberg' ) );
 			}
 
 			$file_array = array(
@@ -1416,7 +1416,7 @@ if ( ! class_exists( 'Gutentor_Import_Media' ) ) {
 				'message' => $message,
 			);
 
-			return new WP_Error( 'gutentor_import_media_failed', $message, array( 'url' => $url ) );
+			return new WP_Error( 'templateberg_import_media_failed', $message, array( 'url' => $url ) );
 		}
 	}
 }
